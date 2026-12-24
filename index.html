@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EJS Bricolaje y Herramientas</title>
+<meta name="claude:search" content="Web de broma de EJS, la empresa ficticia de bricolaje de un padre y un hijo. Presenta sus divisiones, la plantilla y qué contestar en las ferias, y tiene una calculadora de presupuestos de broma, un test de maderas, el empleado del mes y las opiniones de clientes. Naranja y azul marino, con un panel de herramientas y un polo ilustrados. Página corporativa parodia.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;800;900&family=Roboto:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--navy:#1f2a44;--or:#e8772e;--bg:light-dark(#fff,#121a2c);--ink:light-dark(#1f2a44,#eef1f7);--soft:light-dark(#fbe6d6,#26324f);--line:light-dark(#1f2a44,#8b97b3);--hole:var(--bg);--acc:var(--or)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Roboto Slab",Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-weight:900;font-size:clamp(34px,5vw,52px)}h2{font-weight:900;font-size:clamp(29px,4vw,42px)}h3{font-weight:800;font-size:22px}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(44px,6vw,80px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="llave"><path d="M-56-7 50-9V9L-56 7Z" fill="currentColor"/><circle cx="-64" r="16" fill="currentColor"/><circle cx="-64" r="8" style="fill:var(--hole)"/><circle cx="62" r="19" fill="currentColor"/><path d="M60-8 86-12V12L60 8Z" style="fill:var(--hole)"/></g>
+<g id="destor"><path d="M-22-10-30-12C-48-15-62-15-74-13Q-84-12-84 0Q-84 12-74 13C-62 15-48 15-30 12L-22 10Z" style="fill:var(--acc)"/><path d="M-69-3.7H-35M-69 3.7H-35" style="stroke:var(--hole)" stroke-width="2.6" stroke-linecap="round" opacity=".55"/><rect x="-24" y="-7.5" width="10" height="15" rx="2" fill="currentColor"/><path d="M-15-4.5H48L60-7 76-3V3L60 7 48 4.5H-15Z" fill="currentColor"/></g>
+<symbol id="logo" viewBox="6 52 188 96"><rect x="8" y="54" width="184" height="92" rx="16" fill="none" stroke="currentColor" stroke-width="3.5"/><g transform="translate(49 100) scale(.44)"><use href="#llave" transform="rotate(-45)"/><use href="#destor" transform="rotate(225) scale(1 -1)"/></g><g style="fill:var(--acc);stroke:var(--acc)"><path d="M85 64H92V129H182V136H85Z" stroke="none"/><path d="M94 70V122M99 127H179" fill="none" stroke-width="4" stroke-dasharray="1.4 4.2"/><path d="M92 70.7H99M92 98.7H99M99.7 122V129M127.7 122V129M155.7 122V129" stroke-width="1.4"/></g><text x="143" y="114.2" text-anchor="middle" font-family="Roboto Slab,Georgia,serif" font-weight="900" font-size="40" fill="currentColor">EJS</text></symbol>
+</defs></svg>
+
+<style>
+.hero{background:var(--or);color:var(--navy);--hole:var(--or);--acc:#fff;padding:0 max(5vw,16px) clamp(32px,4vw,56px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:16px 0}
+nav svg{width:124px;height:64px;display:block;margin-right:auto}
+nav a{font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+.top{display:grid;gap:28px;align-items:center}
+.top div{display:grid;gap:20px;justify-items:start}.top p{font-size:19px;font-weight:500}
+.panel{width:100%;height:auto;display:block;--hole:#e9cfa4}
+.panel .t{filter:drop-shadow(4px 6px 0 #a67f4a88)}
+@media(max-width:560px){nav{justify-content:space-between;gap:4px 12px}nav svg{margin-right:60%}}
+@media(min-width:680px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+</style>
+<header class="hero"><div class="in">
+<nav aria-label="Principal"><svg role="img" aria-label="Logo de EJS"><use href="#logo"/></svg><a href="#divisiones">Divisiones</a><a href="#presupuesto">Presupuesto</a><a href="#equipo">Equipo</a><a href="#ferias">Ferias</a></nav>
+<div class="top"><div>
+<h1>Arquitectos de soluciones</h1>
+<p>EJS es un padre, un hijo y muchas herramientas. Vamos a las ferias como cualquier empresa. Lo único que nos falta es la empresa.</p>
+<a class="btn" href="#presupuesto">Pedir presupuesto</a></div>
+<svg class="panel" viewBox="0 0 620 550" role="img" aria-label="Panel de taller con un polo de EJS colgado entre un serrucho, un martillo, una llave, un nivel y un metro">
+<defs><pattern id="ag" width="31" height="31" patternUnits="userSpaceOnUse"><circle cx="15.5" cy="15.5" r="3" fill="#b18c58"/></pattern><pattern id="di" x="52" y="170" width="8" height="10" patternUnits="userSpaceOnUse"><path d="M8 0 0 5 8 10Z" fill="#c9d1de"/></pattern><linearGradient id="ac" x2="1"><stop stop-color="#e6ebf3"/><stop offset="1" stop-color="#b3bdcd"/></linearGradient></defs>
+<rect width="620" height="550" rx="18" fill="#1f2a44"/><rect x="10" y="10" width="600" height="530" rx="10" fill="#e9cfa4"/><rect x="10" y="10" width="600" height="530" rx="10" fill="url(#ag)"/>
+<g class="t"><path d="M60 170H124L82 436H60Z" fill="url(#ac)"/><rect x="52" y="170" width="8" height="260" fill="url(#di)"/><path fill-rule="evenodd" d="M50 178C40 140 44 96 66 82C92 68 128 78 134 104C138 128 128 150 130 178ZM72 142C70 120 74 106 86 102C100 98 112 106 110 120C108 132 106 138 106 148Z" fill="#b4532a"/><circle cx="68" cy="162" r="4" fill="#f0d6b8"/><circle cx="116" cy="162" r="4" fill="#f0d6b8"/></g>
+<g class="t"><path d="M526 120H548L553 304Q540 314 523 304Z" fill="#c98a4b"/><path d="M526 120H533L531 308Q526 307 523 304Z" fill="#e0a869"/><path d="M523 236H552L553 304Q540 314 523 304Z" fill="#1f2a44"/><path d="M516 84H556V124H516ZM486 80H508V84H516V124H508V128H486ZM556 86C580 84 594 94 602 116C586 108 574 118 556 118Z" fill="#6b7891"/><path d="M486 80H508V84H556V92H486Z" fill="#9aa6bc"/></g>
+<g color="#77849c" transform="translate(538 408) rotate(90) scale(.86)"><use href="#llave"/></g>
+<g class="t"><rect x="230" y="24" width="250" height="17" fill="#ffd34d"/><path d="M238 37H476" stroke="#1f2a44" stroke-width="8" stroke-dasharray="2 10"/><rect x="476" y="20" width="6" height="28" rx="2" fill="#9aa6bc"/><path d="M160 22Q160 18 166 18H214Q234 18 234 40V74Q234 80 228 80H166Q160 80 160 74Z" fill="#e8772e"/><circle cx="196" cy="50" r="20" fill="#1f2a44"/><text x="196" y="55" font-family="Roboto,sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle">5 m</text></g>
+<g class="t"><rect x="120" y="478" width="380" height="42" rx="5" fill="#e8772e"/><rect x="120" y="478" width="380" height="9" rx="4" fill="#ffa566"/><rect x="120" y="478" width="16" height="42" rx="4" fill="#1f2a44"/><rect x="484" y="478" width="16" height="42" rx="4" fill="#1f2a44"/><rect x="268" y="487" width="84" height="24" rx="12" fill="#dff26a"/><ellipse cx="316" cy="497" rx="13" ry="7" fill="#fbffdf"/><path d="M296 487V511M324 487V511" stroke="#1f2a44" stroke-width="2"/></g>
+<g class="t" transform="translate(152 78) scale(.79 .86)"><path d="M130 40 60 70 10 150 55 178 82 142V420Q200 434 318 420V142L345 178 390 150 340 70 270 40Q200 70 130 40Z" fill="#1f2a44"/><path d="M10 150 55 178 60 170 17 140ZM390 150 345 178 340 170 383 140ZM82 412Q200 426 318 412V420Q200 434 82 420Z" fill="#e8772e"/><path d="M82 142 104 112 100 418 82 420Z" fill="#fff" opacity=".07"/><path d="M130 40Q200 66 270 40L262 28Q200 52 138 28Z" fill="#0f1628"/><rect x="188" y="84" width="24" height="78" rx="2" fill="#172037"/><circle cx="200" cy="112" r="3.5" fill="#fff"/><circle cx="200" cy="142" r="3.5" fill="#fff"/><path d="M136 32 200 88 180 106 118 50ZM264 32 200 88 220 106 282 50Z" fill="#2c3a5c"/><svg x="222" y="136" width="88" height="42" color="#fff" style="--hole:#1f2a44;--acc:#e8772e"><use href="#logo"/></svg></g>
+</svg></div></div></header>
+
+<style>
+.nums{background:var(--navy);color:#fff;padding-block:28px}
+.nums dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 28px;margin:0 auto}
+.nums dd{margin:0;font:900 46px/1 "Roboto Slab",serif;color:#ff9a57}.nums dt{margin-top:6px}.nums dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.div{display:grid;gap:36px 40px;margin-top:36px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.div svg{width:100%;height:170px;background:var(--soft);border-radius:14px;margin-bottom:18px;display:block}.div p{margin-top:8px}
+</style>
+<section class="band nums" aria-label="EJS en cifras"><dl class="in">
+<div><dt>personas en plantilla</dt><dd>2</dd></div><div><dt>empresas registradas</dt><dd>0</dd></div><div><dt>pegatinas por hoja A4</dt><dd>24</dd></div><div><dt>euros facturados</dt><dd>0</dd></div></dl></section>
+
+<section class="band" id="divisiones"><div class="in"><h2>Tres divisiones, los mismos dos</h2>
+<div class="div">
+<article><svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 138H320V170H0Z" fill="#e8772e"/><path d="M44 128V104Q46 92 70 88L104 84 132 56Q138 50 150 50H204Q216 50 224 58L250 84Q280 88 282 106V128Z" fill="#3a4c78"/><path d="M118 84 140 62H168V84ZM178 62H204L228 84H178Z" fill="#dfe8f5"/><path d="M44 112H282V128H44Z" fill="#2b395c"/><path d="M270 96H281V106H268Z" fill="#ffd34d"/><g fill="#11182a"><circle cx="98" cy="128" r="22"/><circle cx="230" cy="128" r="22"/></g><g fill="#c9d1de"><circle cx="98" cy="128" r="10"/><circle cx="230" cy="128" r="10"/></g></svg><h3>División Coche</h3><p>Arreglar, lo que se dice arreglar, no sabemos mucho. Pero los botoncitos los tocamos todos.</p></article>
+<article><svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 138H320V170H0Z" fill="#e8772e"/><path d="M40 104H250V138H40Z" fill="#b4703a"/><path d="M40 104H250V112H40Z" fill="#d9985c"/><path d="M60 122H190M90 130H230" stroke="#8a4f22" stroke-width="2"/><ellipse cx="250" cy="121" rx="12" ry="17" fill="#f0c994"/><ellipse cx="250" cy="121" rx="6" ry="9" fill="none" stroke="#b4703a" stroke-width="2"/><path d="M80 70H222V102H80Z" fill="#d9985c"/><path d="M80 70H222V78H80Z" fill="#f0c994"/><ellipse cx="222" cy="86" rx="10" ry="16" fill="#f7dcb3"/><ellipse cx="222" cy="86" rx="5" ry="8" fill="none" stroke="#b4703a" stroke-width="2"/></svg><h3>División Madera</h3><p>Expertos en madera. Eso sí, solo en la de pino amarillo del sur. Si es de otro árbol, no podemos ayudarte.</p></article>
+<article><svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 138H320V170H0Z" fill="#e8772e"/><path d="M122 66V48Q122 36 134 36H186Q198 36 198 48V66" fill="none" stroke="#6b7891" stroke-width="10"/><path d="M66 66H254V138H66Z" fill="#d8432f"/><path d="M66 66H254V88H66Z" fill="#f0654f"/><path d="M66 88H254" stroke="#8f2417" stroke-width="3"/><rect x="146" y="80" width="28" height="18" rx="3" fill="#ffd34d"/></svg><h3>División Herramientas</h3><p>Enrique padre se las compra para él. Enrique hijo se las roba. Es un sistema logístico muy eficiente.</p></article>
+</div></div></section>
+
+<style>
+.mad{background:#8a4f22;color:#fff}.mad .in,.mes .in{display:grid;gap:32px 48px;align-items:center}
+.mad p{margin-top:12px}.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips button,#votar{font:700 16px Roboto,sans-serif;min-height:46px;padding:8px 16px;border-radius:10px;border:2px solid #fff;background:none;color:#fff;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:#6b3a14}
+.tabla{background:#f0c994;color:#3d210b;border-radius:10px;padding:clamp(24px,4vw,44px);min-height:220px;display:grid;align-content:center;box-shadow:0 12px 0 #5e3312;background-image:repeating-radial-gradient(ellipse 130% 34% at 15% 115%,#0000 0 16px,#c98f5188 17px 19px)}
+.tabla b{font:900 clamp(26px,3.6vw,38px)/1.1 "Roboto Slab",serif}
+@media(min-width:680px){.mad .in,.mes .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band mad" id="maderas"><div class="in"><div><h2>¿Podemos ayudarte con tu madera?</h2><p>Elige la tuya y nuestro equipo de expertos la analiza al momento.</p><div class="chips" id="chips"></div></div><div class="tabla" aria-live="polite"><b id="mT"></b><p id="mP"></p></div></div></section>
+
+<style>
+.pre{background:var(--soft)}.pre .in{display:grid;gap:32px}
+form{display:grid;gap:22px;align-content:start}label{font-weight:700;display:grid;gap:8px}
+select{font:16px Roboto,sans-serif;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--or)}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px}.chk input{width:24px;height:24px;flex:none;accent-color:var(--or)}
+.hoja{background:#fff;color:#1f2a44;border-radius:6px;padding:clamp(18px,3vw,32px);box-shadow:8px 8px 0 var(--or);--hole:#fff;color-scheme:light}
+.hoja header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px;border-bottom:2px solid}
+.hoja header svg{width:110px;height:57px}.hoja header b{font:800 20px/1.2 "Roboto Slab",serif;text-align:right}
+.fila{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #cfd5e1}.fila span:last-child{font-weight:700;text-align:right}
+.barra{margin-top:16px}.barra i{display:block;height:22px;border-radius:4px;background:#1f2a44;margin-top:4px;transition:width .3s}.barra+.barra i{background:var(--or)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px;font:900 30px/1.1 "Roboto Slab",serif}.hoja small{display:block;margin-top:14px;font-size:14px}
+@media(min-width:680px){.pre .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+</style>
+<section class="band pre" id="presupuesto"><div class="in"><form id="f"><h2>Pide presupuesto sin compromiso</h2><p>Sobre todo por nuestra parte.</p>
+<label for="encargo">¿Qué necesitas?<select id="encargo"></select></label>
+<label for="ya"><span>Siestas antes de empezar: <output id="yaN">2</output></span><input type="range" id="ya" min="0" max="6" value="2"></label>
+<label class="chk" for="nueva"><input type="checkbox" id="nueva" checked>Hay que comprar una herramienta nueva</label></form>
+<div class="hoja" aria-live="polite"><header><svg role="img" aria-label="EJS"><use href="#logo"/></svg><b>Presupuesto oficial</b></header><div id="res"></div><small>Sin ningún valor, ni legal ni de los otros.</small></div></div></section>
+
+<style>
+.eq{display:grid;gap:32px;margin-top:44px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.pase{border:3px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
+.pase>div:first-child{background:var(--navy);color:#fff;--hole:var(--navy);padding:44px 24px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.pase>div:first-child::before{content:"";position:absolute;top:14px;left:calc(50% - 36px);width:72px;height:14px;border-radius:7px;background:var(--bg)}
+.pase svg{width:104px;height:54px}.pase>div:last-child{padding:24px}.pase h3{font-size:34px;font-weight:900}.pase strong{display:block;margin:4px 0 14px}
+.fe{background:var(--or);color:var(--navy)}.fe .g{display:grid;gap:28px 48px;margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.fe p{margin-top:8px;font-weight:500}
+footer{background:var(--navy);color:#fff;--hole:var(--navy)}footer .in{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center}footer svg{width:180px;height:92px}footer p{flex:1 1 240px;font:800 24px/1.2 "Roboto Slab",serif}
+</style>
+<section class="band" id="equipo"><div class="in"><h2>Toda la plantilla cabe en un coche</h2><div class="eq">
+<article class="pase"><div><svg aria-hidden="true"><use href="#logo"/></svg>Pase VIP</div><div><h3>Enrique padre</h3><strong>Socio capitalista, Dirección General y Compras</strong><p>Decide qué herramienta hace falta. Hacen falta todas. Pone el capital, el criterio y el maletero. En las ferias negocia con mucha seriedad y siempre sale con una bolsa más de las previstas.</p></div></article>
+<article class="pase"><div><svg aria-hidden="true"><use href="#logo"/></svg>Acompañante del VIP</div><div><h3>Enrique hijo</h3><strong>Informática, I+D y arreglarlo todo con Claude</strong><p>Hace los logos, la web y los polos. Si algo no funciona, dice que es cosa del hardware. Le pone un Arduino a cualquier cosa que se quede quieta y defiende que así está mucho mejor. Las instrucciones no las lee: se las pregunta a Claude.</p></div></article></div></div></section>
+
+<style>
+.mes{background:var(--navy);color:#fff}.mes p{margin-top:12px}
+.marco{width:100%;max-width:400px;height:auto;display:block;margin:auto;--hole:#1f2a44}
+#votar{background:var(--or);border-color:var(--or);color:var(--navy);margin-top:22px}#voto{font-weight:700;min-height:3.2em}
+.op{display:grid;gap:28px 48px;margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.op dt{font-weight:700}.op dd{margin:0}.op dd b{font:900 46px/1.1 "Roboto Slab",serif}.op i{display:block;height:18px;border-radius:4px;background:var(--soft);margin-top:8px;overflow:hidden}.op i::before{content:"";display:block;height:100%;width:var(--w);background:var(--or)}
+</style>
+<section class="band mes" id="mes"><div class="in">
+<svg class="marco" viewBox="0 0 360 400" role="img" aria-label="Retrato enmarcado del empleado del mes, Enrique hijo, con gorra, gafas de taller y polo de EJS">
+<rect width="360" height="400" rx="8" fill="#c98a4b"/><path d="M0 8Q0 0 8 0H352Q360 0 360 8L334 26H26V374L0 392Z" fill="#e0a869"/><rect x="26" y="26" width="308" height="348" fill="#fff"/><rect x="42" y="42" width="276" height="258" fill="#e8772e"/><circle cx="180" cy="166" r="104" fill="#f29a5c"/>
+<path d="M76 300Q78 236 146 224H214Q282 236 284 300Z" fill="#1f2a44"/><path d="M156 196H204V232Q180 252 156 232Z" fill="#d99a72"/><path d="M146 222 180 252 164 268 134 230ZM214 222 180 252 196 268 226 230Z" fill="#3a4c78"/>
+<path d="M130 132H230V166Q230 214 180 216Q130 214 130 166Z" fill="#efb68f"/><circle cx="128" cy="164" r="11" fill="#d99a72"/><circle cx="232" cy="164" r="11" fill="#d99a72"/>
+<path d="M124 134Q122 82 180 80Q238 82 236 134Z" fill="#1f2a44"/><path d="M118 132H242Q256 134 252 144H116Q108 134 118 132Z" fill="#11182a"/><svg x="152" y="92" width="56" height="29" color="#fff"><use href="#logo"/></svg>
+<path d="M136 152H224V166Q222 180 204 180Q188 180 180 168Q172 180 156 180Q138 180 136 166Z" fill="#dff1fb" stroke="#11182a" stroke-width="4"/><circle cx="158" cy="165" r="4" fill="#11182a"/><circle cx="202" cy="165" r="4" fill="#11182a"/><path d="M162 194Q180 206 198 194" fill="none" stroke="#8f4a2a" stroke-width="4" stroke-linecap="round"/>
+<svg x="206" y="258" width="60" height="31" color="#fff"><use href="#logo"/></svg>
+<g fill="#1f2a44" text-anchor="middle" font-family="Roboto Slab,Georgia,serif"><text x="180" y="332" font-size="24" font-weight="900">Enrique hijo</text><text x="180" y="358" font-size="17" font-weight="500">Empleado del mes</text></g></svg>
+<div><h2>Empleado del mes, otra vez</h2><p>La votación es libre, secreta y la ha programado él.</p><p id="voto" aria-live="polite">Resultado: Enrique hijo, 1 voto. Enrique padre, en trámite.</p><button type="button" id="votar">Repetir la votación</button></div></div></section>
+
+<section class="band" id="opiniones"><div class="in"><h2>Los clientes que tenemos no nos pagan</h2><p style="margin-top:12px">Pero están contentísimos. Normal.</p>
+<dl class="op"><div><dt>Clientes satisfechos</dt><dd><b>100 %</b><i style="--w:100%"></i></dd></div><div><dt>Clientes que repiten</dt><dd><b>100 %</b><i style="--w:100%"></i></dd></div><div><dt>Clientes que pagan</dt><dd><b>0 %</b><i style="--w:0%"></i></dd></div></dl></div></section>
+
+<section class="band fe" id="ferias"><div class="in"><h2>Qué contestar en un estand</h2><div class="g">
+<div><h3>«¿Venís de alguna empresa?»</h3><p>Señalar el logo del polo. No añadir nada más.</p></div>
+<div><h3>«¿Y a qué os dedicáis?»</h3><p>«Somos arquitectos de soluciones.» Decirlo despacio y cambiar de tema.</p></div>
+<div><h3>«¿Cuántos sois?»</h3><p>«Ahora mismo, dos.» El «ahora mismo» es importante.</p></div>
+<div><h3>«¿Tenéis una tarjeta?»</h3><p>Dar una pegatina. Es mejor que una tarjeta y además pega.</p></div></div></div></section>
+
+<footer class="band"><div class="in"><svg role="img" aria-label="EJS"><use href="#logo"/></svg><p>Arquitectos de soluciones</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const T=[["Colgar un cuadro",.5,1,"Nivel láser para un solo clavo"],["Montar una estantería",2,1,"Tornillos sobrantes (no preguntar)"],["Hacer una mesa de madera",10,3,"Calzo para la pata corta"],["Arreglar un ruido del coche",3,2,"Nuestra playlist de Spoty"],["Ordenar el taller",4,0,"Encontrar lo que ya habíamos comprado"]];
+$('encargo').innerHTML=T.map((t,i)=>`<option value="${i}"${i==1?' selected':''}>${t[0]}</option>`).join('');
+const h=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1})+' h';
+const pinta=()=>{
+ const [,d,v,x]=T[$('encargo').value],y=+$('ya').value,n=$('nueva').checked;
+ const real=d*1.5+y*.5+(n?1:0),viajes=v+(n?1:0);
+ $('yaN').textContent=y;
+ const filas=[['Mano de obra (4 manos)','Gratis'],['Siestas',y||'Ninguna (no nos lo creemos)'],['Viajes a la ferretería',viajes],[x,'Incluido'],['Herramienta nueva',n?'Imprescindible':'La compraremos igual']];
+ $('res').innerHTML=filas.map(f=>`<div class="fila"><span>${f[0]}</span><span>${f[1]}</span></div>`).join('')
+ +[['Lo que diremos que tardamos',d],['Lo que tardaremos',real]].map(b=>`<div class="barra">${b[0]}: <b>${h(b[1])}</b><i style="width:${b[1]/real*100}%"></i></div>`).join('')
+ +'<div class="total"><span>Total</span><span>Un almuerzo</span></div>';
+};
+$('f').addEventListener('input',pinta);$('f').addEventListener('submit',e=>e.preventDefault());pinta();
+}
+{
+const $=i=>document.getElementById(i);
+const M=[["Pino amarillo del sur","¡Por fin!","Somos los mayores expertos que vas a encontrar en esta web."],["Pino normal","Casi.","Es pino, pero ni amarillo ni del sur. Lo sentimos mucho."],["Roble","No podemos ayudarte.","Es una madera preciosa. Ojalá supiéramos algo de ella."],["Olivo","No podemos ayudarte.","Del sur sí es. Pero no es pino, y ahí ya nos perdemos."],["Nogal","No podemos ayudarte.","Hemos ido a mirarla, la hemos tocado y nos hemos vuelto."],["Aglomerado","Vamos a hacer como que no has preguntado.","Algún trocito de pino amarillo llevará, pero no nos comprometemos."]];
+$('chips').innerHTML=M.map((m,i)=>`<button type="button" data-i="${i}">${m[0]}</button>`).join('');
+const ver=i=>{$('mT').textContent=M[i][1];$('mP').textContent=M[i][2];for(const b of $('chips').children)b.setAttribute('aria-pressed',b.dataset.i==i)};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)ver(+b.dataset.i)};ver(2);
+const V=["Segundo recuento: gana Enrique hijo. El voto de Enrique padre estaba en blanco. Lo rellenó Enrique hijo.","Empate a uno. Desempata Claude. Gana Enrique hijo.","Ha ganado Enrique padre. Se detecta un error informático y se repite. Gana Enrique hijo.","El socio capitalista pide revisar el código. Solicitud denegada. Gana Enrique hijo.","La votación se aplaza por siesta. Mientras tanto, sigue Enrique hijo."];
+let n=0;$('votar').onclick=()=>{$('voto').textContent=V[n++%V.length]};
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,ids=['encargo','ya','nueva'];h?.snapshot(()=>({s:ids.map(i=>v($(i)))}));h?.ready(d=>{d?.s?.forEach((b,k)=>{const e=$(ids[k]);if(b===!!b)e.checked=b;else e.value=b});$('f').dispatchEvent(new Event('input'))})</script>
+</body>
+</html>
